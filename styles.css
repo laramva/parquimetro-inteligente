@@ -1,0 +1,461 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Paleta e tokens – estilo gov/fintech high-end */
+:root {
+    --bg-page: #f1f5f9;
+    --bg-shell: #ffffff;
+    --bg-panel: #f9fafb;
+    --bg-panel-strong: #f3f4f6;
+
+    --accent-main: #2563eb;      /* azul assinatura */
+    --accent-main-soft: #dbeafe;
+    --accent-safe: #16a34a;      /* verde “tempo liberado” */
+    --accent-safe-soft: #dcfce7;
+    --accent-warn: #b91c1c;
+
+    --text-main: #0f172a;
+    --text-muted: #6b7280;
+    --text-soft: #9ca3af;
+
+    --border-soft: #e5e7eb;
+    --border-strong: #cbd5f5;
+
+    --radius-xl: 28px;
+    --radius-lg: 16px;
+
+    --shadow-shell: 0 24px 60px rgba(15, 23, 42, 0.08);
+    --shadow-panel: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+/* Fonte base (pode deixar assim ou incluir no HTML um link do Google Fonts) */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 0 0, #e0f2fe 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #fee2e2 0, transparent 55%),
+        var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Layout da página */
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.machine-shell {
+    max-width: 1080px;
+    width: 100%;
+    background: var(--bg-shell);
+    border-radius: 32px;
+    padding: 2.2rem 2.3rem;
+    box-shadow: var(--shadow-shell);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* Cabeçalho – bem editorial */
+.machine-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    margin-bottom: 2.2rem;
+}
+
+.machine-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 30% 0, #bfdbfe 0, #2563eb 40%, #1e293b 90%);
+    position: relative;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+}
+
+/* Ícone “P” do parquímetro, minimalista */
+.logo-icon::before,
+.logo-icon::after {
+    content: "";
+    position: absolute;
+    background: transparent;
+}
+
+.logo-icon::before {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid #e5f0ff;
+    top: 11px;
+    left: 11px;
+}
+
+.logo-icon::after {
+    width: 2px;
+    height: 14px;
+    background: #e5f0ff;
+    border-radius: 999px;
+    left: 23px;
+    top: 19px;
+}
+
+.machine-title h1 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.machine-title p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.machine-badge {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    border: 1px solid var(--border-soft);
+    color: var(--text-soft);
+    background: #f8fafc;
+}
+
+/* Layout principal */
+.machine-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.9rem;
+}
+
+@media (max-width: 900px) {
+    .machine-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 1.8rem 1rem;
+    }
+
+    .machine-shell {
+        padding: 1.7rem 1.4rem;
+        border-radius: 26px;
+    }
+}
+
+/* Painéis */
+.panel {
+    background: var(--bg-panel);
+    border-radius: var(--radius-xl);
+    padding: 1.8rem 1.7rem;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-panel);
+}
+
+.panel-input {
+    border-color: var(--border-strong);
+    background: #f8fafc;
+}
+
+.panel-table {
+    background: var(--bg-panel-strong);
+}
+
+.panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.35rem;
+}
+
+.panel-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* Formulário */
+.parking-form {
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: 1.6rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+label {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+/* Wrapper do input – estilo input de banco/app gov */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    transition:
+        border-color 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        background-color 0.18s ease-out,
+        transform 0.08s ease-out;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent-main);
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+    background: #f9fbff;
+    transform: translateY(-1px);
+}
+
+/* Input */
+input[type="number"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-main);
+    width: 100%;
+    font-size: 1rem;
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input::placeholder {
+    color: var(--text-soft);
+}
+
+/* Ícone de moeda – mais “UI de app” que game */
+.field-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 0, #bfdbfe 0, #2563eb 55%, #1e293b 100%);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.field-icon-coin::before,
+.field-icon-coin::after {
+    content: "";
+    position: absolute;
+    background: transparent;
+}
+
+.field-icon-coin::before {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 2px solid #e5f0ff;
+}
+
+.field-icon-coin::after {
+    width: 10px;
+    height: 2px;
+    border-radius: 999px;
+    background: #e5f0ff;
+    bottom: 9px;
+}
+
+/* Botões */
+.btn {
+    border: 1px solid transparent;
+    padding: 0.9rem 1.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease-out,
+        box-shadow 0.2s ease-out,
+        transform 0.08s ease-out,
+        border-color 0.18s ease-out;
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--accent-main);
+    color: #ffffff;
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 34px rgba(37, 99, 235, 0.45);
+    background: #1d4ed8;
+}
+
+/* Mensagens / erros */
+.msg-error {
+    min-height: 1.1rem;
+    font-size: 0.86rem;
+    color: var(--accent-warn);
+}
+
+.msg-extra {
+    margin-top: 0.5rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+/* Resultado – card verde de confirmação */
+.panel-result {
+    margin-top: 0.9rem;
+    background: #f9fafb;
+    border-radius: 20px;
+    padding: 1rem 1.1rem 0.9rem;
+    border: 1px solid var(--border-soft);
+}
+
+.panel-result h3 {
+    font-size: 0.96rem;
+    margin-bottom: 0.7rem;
+}
+
+.result-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.18rem 0;
+    font-size: 0.93rem;
+}
+
+.result-label {
+    color: var(--text-soft);
+}
+
+.result-value {
+    font-weight: 500;
+}
+
+/* Quando o JS coloca .highlight aqui */
+.panel-result.highlight {
+    border-color: rgba(22, 163, 74, 0.6);
+    background: var(--accent-safe-soft);
+    box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.15);
+}
+
+/* Tabela de tarifas – bem folha técnica */
+.tarifa-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.4rem;
+    font-size: 0.9rem;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+}
+
+.tarifa-table thead {
+    background: #eff6ff;
+}
+
+.tarifa-table th,
+.tarifa-table td {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+}
+
+.tarifa-table th {
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+.tarifa-table tbody tr + tr {
+    border-top: 1px solid var(--border-soft);
+}
+
+.tarifa-table tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+/* Card de regras/infos */
+.info-card {
+    margin-top: 0.7rem;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--border-soft);
+}
+
+.info-card h3 {
+    font-size: 0.94rem;
+    margin-bottom: 0.4rem;
+}
+
+.info-card ul {
+    list-style: disc;
+    margin-left: 1.2rem;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+}
+
+.info-card li + li {
+    margin-top: 0.18rem;
+}
+
+/* Animações de feedback que o JS usa */
+.highlight {
+    animation: highlight-border 0.45s ease-out;
+}
+
+@keyframes highlight-border {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    50%  { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.shake {
+    animation: shake-x 0.18s ease-out;
+}
+
+@keyframes shake-x {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(-4px); }
+    50%  { transform: translateX(4px); }
+    75%  { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+
+/* Acessibilidade – reduz animações se o usuário desejar */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
